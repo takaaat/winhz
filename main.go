@@ -20,6 +20,11 @@ type displayDevice struct {
 	DeviceKey    [128]uint16
 }
 
+const (
+	attachedToDesktop = 0x1
+	primaryDevice = 0x4
+)
+
 func main() {
 	var dd displayDevice
 	dd.Cb = uint32(unsafe.Sizeof(dd))
@@ -32,6 +37,8 @@ func main() {
 		fmt.Println(
 			syscall.UTF16ToString(dd.DeviceName[:]),
 			syscall.UTF16ToString(dd.DeviceString[:]),
+			dd.StateFlags&attachedToDesktop != 0,
+			dd.StateFlags&primaryDevice != 0,
 		)
 		i++
 	}
